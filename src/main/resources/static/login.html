@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to FarmSense — AI-powered crop advisory for smarter farming decisions.">
+  <title>FarmSense — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-950: #052e16;
+      --green-900: #14532d;
+      --green-800: #166534;
+      --green-700: #15803d;
+      --green-500: #22c55e;
+      --green-400: #4ade80;
+      --gold:      #fbbf24;
+      --error:     #ef4444;
+      --white:     #ffffff;
+    }
+    html, body { height: 100%; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #071a0e; }
+    ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 99px; }
+
+    /* ── Page layout ── */
+    .page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+    @media (max-width: 768px) { .page { grid-template-columns: 1fr; } .hero { display: none; } }
+
+    /* ── Hero side ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, #071a0e 0%, #0d2b18 50%, #0a1f12 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3.5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 20% 20%, rgba(74,222,128,0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 75%, rgba(251,191,36,0.07) 0%, transparent 55%);
+    }
+    /* Animated grid lines */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(74,222,128,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,222,128,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .field-rows { position: absolute; bottom: 0; left: 0; right: 0; height: 280px; overflow: hidden; }
+    .field-row {
+      position: absolute; bottom: 0; left: -10%; width: 120%;
+      border-top: 1.5px solid rgba(74,222,128,0.15);
+      animation: sway 6s ease-in-out infinite;
+    }
+    .field-row:nth-child(1){bottom:30px;opacity:.7;animation-delay:0s;border-color:rgba(74,222,128,.3)}
+    .field-row:nth-child(2){bottom:70px;opacity:.5;animation-delay:.4s}
+    .field-row:nth-child(3){bottom:105px;opacity:.35;animation-delay:.8s}
+    .field-row:nth-child(4){bottom:135px;opacity:.22;animation-delay:1.2s}
+    .field-row:nth-child(5){bottom:160px;opacity:.14;animation-delay:1.6s}
+    @keyframes sway { 0%,100%{transform:skewX(0)} 50%{transform:skewX(1.5deg)} }
+
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(74,222,128,0.55);
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%  { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: .5; }
+      100%{ transform: translateY(-420px) scale(.25); opacity: 0; }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+    .hero-logo {
+      font-size: 2.2rem; font-weight: 800; color: #fff;
+      margin-bottom: .5rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-logo .ai-badge {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #000; padding: 3px 8px; border-radius: 99px;
+    }
+    .hero-tagline {
+      font-size: .97rem;
+      color: rgba(209,250,229,0.6);
+      font-weight: 400;
+      margin-bottom: 2.8rem;
+      line-height: 1.7;
+      max-width: 340px;
+    }
+    .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(74,222,128,0.15);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: border-color .3s, transform .3s;
+    }
+    .stat:hover { border-color: rgba(74,222,128,0.35); transform: translateY(-2px); }
+    .stat-value {
+      display: block;
+      font-size: 1.7rem; font-weight: 800;
+      background: linear-gradient(135deg, #4ade80, #86efac);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1.2;
+    }
+    .stat-label { font-size: .68rem; color: rgba(209,250,229,0.4); text-transform: uppercase; letter-spacing: .1em; margin-top: .3rem; }
+
+    /* ── Auth panel ── */
+    .auth-panel {
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(160deg, #0d2b18 0%, #071a0e 100%);
+      position: relative;
+    }
+    .auth-panel::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(74,222,128,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .auth-box {
+      width: 100%; max-width: 420px;
+      position: relative; z-index: 1;
+      animation: slide-up .5s ease both;
+    }
+    @keyframes slide-up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    .mobile-logo { display: none; text-align: center; margin-bottom: 2rem; }
+    @media (max-width: 768px) { .mobile-logo { display: block; } }
+    .mobile-logo h1 { font-size: 2rem; font-weight: 800; color: #4ade80; }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 2rem;
+    }
+    .tab {
+      flex: 1; padding: .65rem;
+      text-align: center; font-size: .88rem; font-weight: 600;
+      cursor: pointer; border-radius: 10px; border: none;
+      background: transparent; color: rgba(209,250,229,0.45);
+      transition: all .25s; font-family: inherit;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #166534, #15803d);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(22,163,74,0.35);
+    }
+
+    .form-section { display: none; }
+    .form-section.active { display: block; }
+
+    .form-title {
+      font-size: 1.6rem; font-weight: 800; color: #fff;
+      margin-bottom: .35rem; letter-spacing: -0.01em;
+    }
+    .form-subtitle { font-size: .88rem; color: rgba(209,250,229,0.5); margin-bottom: 1.75rem; }
+
+    /* ── Fields ── */
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block; font-size: .75rem; font-weight: 700;
+      color: #4ade80; margin-bottom: .45rem;
+      text-transform: uppercase; letter-spacing: .07em;
+    }
+    .field input {
+      width: 100%;
+      padding: .85rem 1rem;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      font-size: .92rem;
+      font-family: inherit;
+      color: #e7f3ec;
+      background: rgba(255,255,255,0.05);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      outline: none;
+    }
+    .field input::placeholder { color: rgba(209,250,229,0.3); }
+    .field input:focus {
+      border-color: rgba(74,222,128,0.5);
+      box-shadow: 0 0 0 3px rgba(74,222,128,0.1);
+      background: rgba(255,255,255,0.08);
+    }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      width: 100%; padding: .95rem;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; border: none; border-radius: 12px;
+      font-size: .95rem; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+      transition: all .2s; margin-top: .5rem;
+      position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(22,163,74,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(22,163,74,0.5); }
+    .btn-primary:active { transform: scale(.98); }
+    .btn-primary:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-primary.loading::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmer 1s infinite;
+    }
+    @keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+
+    /* ── Misc ── */
+    .forgot { text-align: right; margin-top: -.5rem; margin-bottom: 1rem; }
+    .forgot a { font-size: .82rem; color: #4ade80; text-decoration: none; cursor: pointer; }
+    .forgot a:hover { text-decoration: underline; }
+
+    .banner {
+      padding: .75rem 1rem; border-radius: 10px;
+      font-size: .85rem; margin-bottom: 1rem; display: none;
+    }
+    .banner.error  { background: rgba(239,68,68,0.12);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.25);  display: block; }
+    .banner.success{ background: rgba(74,222,128,0.1);  color: #86efac; border: 1px solid rgba(74,222,128,0.2);  display: block; }
+
+    .strength-bar  { height: 3px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-top: 7px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 3px; transition: width .3s, background .3s; width: 0%; }
+
+    #reset-section { display: none; animation: slide-up .3s ease both; }
+    .back-btn {
+      background: none; border: none; color: #4ade80;
+      font-family: inherit; font-size: .85rem; cursor: pointer;
+      display: flex; align-items: center; gap: .35rem;
+      margin-bottom: 1.5rem; padding: 0;
+    }
+    .back-btn:hover { text-decoration: underline; }
+
+    .auth-footer {
+      margin-top: 2rem; text-align: center;
+      font-size: .75rem; color: rgba(209,250,229,0.3); line-height: 1.6;
+    }
+    .auth-footer a { color: #4ade80; text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 1.25rem 0;
+      color: rgba(209,250,229,0.2); font-size: .78rem;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px; background: rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="field-rows">
+      <div class="field-row"></div><div class="field-row"></div>
+      <div class="field-row"></div><div class="field-row"></div><div class="field-row"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-logo">🌿 FarmSense <span class="ai-badge">AI</span></div>
+      <p class="hero-tagline">AI-powered crop advisory that transforms data into decisions — built for every Indian farmer.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-value">29%</span><span class="stat-label">Yield Boost</span></div>
+        <div class="stat"><span class="stat-value">20%</span><span class="stat-label">Water Saved</span></div>
+        <div class="stat"><span class="stat-value">15%</span><span class="stat-label">Cost Cut</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-box">
+      <div class="mobile-logo"><h1>🌿 FarmSense</h1></div>
+
+      <div class="tabs" id="main-tabs">
+        <button class="tab active" data-tab="signin">Sign In</button>
+        <button class="tab"        data-tab="signup">Create Account</button>
+      </div>
+
+      <!-- Sign In -->
+      <div class="form-section active" id="signin-section">
+        <h2 class="form-title">Welcome back</h2>
+        <p class="form-subtitle">Sign in to access your farm dashboard</p>
+        <div class="banner" id="signin-banner"></div>
+        <div class="field"><label>Email Address</label><input type="email" id="signin-email" placeholder="you@example.com" autocomplete="email"></div>
+        <div class="field"><label>Password</label><input type="password" id="signin-password" placeholder="••••••••" autocomplete="current-password"></div>
+        <div class="forgot"><a id="forgot-link">Forgot password?</a></div>
+        <button class="btn-primary" id="signin-btn">Sign In</button>
+      </div>
+
+      <!-- Sign Up -->
+      <div class="form-section" id="signup-section">
+        <h2 class="form-title">Create account</h2>
+        <p class="form-subtitle">Join thousands of farmers using FarmSense</p>
+        <div class="banner" id="signup-banner"></div>
+        <div class="field-row-2">
+          <div class="field"><label>First Name</label><input type="text" id="signup-fname" placeholder="Ravi" autocomplete="given-name"></div>
+          <div class="field"><label>Last Name</label><input type="text" id="signup-lname" placeholder="Kumar" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Email Address</label><input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email"></div>
+        <div class="field"><label>State / Region</label><input type="text" id="signup-state" placeholder="e.g. Madhya Pradesh"></div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Min 8 characters" autocomplete="new-password">
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        </div>
+        <button class="btn-primary" id="signup-btn">Create Account</button>
+      </div>
+
+      <!-- Forgot password -->
+      <div id="reset-section">
+        <button class="back-btn" id="back-btn">← Back to Sign In</button>
+        <h2 class="form-title">Reset Password</h2>
+        <p class="form-subtitle">Enter your email — we'll send you a new temporary password</p>
+        <div class="banner" id="reset-banner"></div>
+        <div class="field"><label>Email Address</label><input type="email" id="reset-email" placeholder="you@example.com"></div>
+        <button class="btn-primary" id="reset-btn">Send Reset Instructions</button>
+      </div>
+
+      <div class="auth-footer">By continuing you agree to FarmSense's <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '';  // same origin
+
+// ── Redirect if already logged in ─────────────────────────────
+const existingToken = localStorage.getItem('fs_token');
+if (existingToken) {
+  fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${existingToken}` } })
+    .then(r => { if (r.ok) window.location.href = '/'; })
+    .catch(() => {});
+}
+
+// ── Helpers ────────────────────────────────────────────────────
+function showBanner(id, msg, type = 'error') {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = `banner ${type}`;
+}
+function clearBanner(id) { const el = document.getElementById(id); el.className = 'banner'; el.textContent = ''; }
+
+function setLoading(btn, on) {
+  btn.disabled = on;
+  btn.classList.toggle('loading', on);
+  if (!btn._orig) btn._orig = btn.textContent;
+  btn.textContent = on ? 'Please wait…' : btn._orig;
+}
+
+async function apiPost(path, body) {
+  const res  = await fetch(`${API}${path}`, {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(body),
+  });
+  // Safely parse — guard against empty body
+  const text = await res.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; }
+  catch { throw new Error(`Server returned invalid response (${res.status})`); }
+  if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+  return data;
+}
+
+function saveSession(token, user) {
+  localStorage.setItem('fs_token', token);
+  localStorage.setItem('fs_user',  JSON.stringify(user));
+}
+
+// ── Tabs ───────────────────────────────────────────────────────
+document.getElementById('main-tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById('signin-section').classList.toggle('active', tab.dataset.tab === 'signin');
+  document.getElementById('signup-section').classList.toggle('active', tab.dataset.tab === 'signup');
+  document.getElementById('reset-section').style.display = 'none';
+  document.getElementById('main-tabs').style.display = 'flex';
+});
+
+// ── Forgot password ────────────────────────────────────────────
+document.getElementById('forgot-link').addEventListener('click', () => {
+  document.getElementById('signin-section').classList.remove('active');
+  document.getElementById('main-tabs').style.display = 'none';
+  document.getElementById('reset-section').style.display = 'block';
+  document.getElementById('reset-email').value = document.getElementById('signin-email').value;
+});
+document.getElementById('back-btn').addEventListener('click', () => {
+  document.getElementById('reset-section').style.display = 'none';
+  document.getElementById('main-tabs').style.display = 'flex';
+  document.getElementById('signin-section').classList.add('active');
+  document.querySelector('[data-tab="signin"]').classList.add('active');
+  document.querySelector('[data-tab="signup"]').classList.remove('active');
+});
+
+// ── Password strength ──────────────────────────────────────────
+document.getElementById('signup-password').addEventListener('input', e => {
+  const v = e.target.value, fill = document.getElementById('strength-fill');
+  let s = 0;
+  if (v.length >= 8) s++; if (/[A-Z]/.test(v)) s++;
+  if (/[0-9]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+  fill.style.width      = (s / 4 * 100) + '%';
+  fill.style.background = ['#ef4444','#f97316','#eab308','#22c55e'][s - 1] || '#e7e5e4';
+});
+
+// ── Sign In ────────────────────────────────────────────────────
+document.getElementById('signin-btn').addEventListener('click', async () => {
+  const btn   = document.getElementById('signin-btn');
+  const email = document.getElementById('signin-email').value.trim();
+  const pass  = document.getElementById('signin-password').value;
+  clearBanner('signin-banner');
+  if (!email || !pass) return showBanner('signin-banner', 'Please fill in all fields.');
+  setLoading(btn, true);
+  try {
+    const data = await apiPost('/auth/login', { email, password: pass });
+    saveSession(data.token, data.user);
+    window.location.href = '/';
+  } catch (err) {
+    showBanner('signin-banner', err.message);
+  } finally { setLoading(btn, false); }
+});
+
+// Enter key on password
+document.getElementById('signin-password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('signin-btn').click();
+});
+
+// ── Sign Up ────────────────────────────────────────────────────
+document.getElementById('signup-btn').addEventListener('click', async () => {
+  const btn   = document.getElementById('signup-btn');
+  const firstName = document.getElementById('signup-fname').value.trim();
+  const lastName  = document.getElementById('signup-lname').value.trim();
+  const email     = document.getElementById('signup-email').value.trim();
+  const state     = document.getElementById('signup-state').value.trim();
+  const password  = document.getElementById('signup-password').value;
+  clearBanner('signup-banner');
+  if (!firstName || !email || !password) return showBanner('signup-banner', 'Please fill in all required fields.');
+  if (password.length < 8)              return showBanner('signup-banner', 'Password must be at least 8 characters.');
+  setLoading(btn, true);
+  try {
+    const data = await apiPost('/auth/signup', { email, password, firstName, lastName, state });
+    saveSession(data.token, data.user);
+    window.location.href = '/';
+  } catch (err) {
+    showBanner('signup-banner', err.message);
+  } finally { setLoading(btn, false); }
+});
+
+// ── Reset password ─────────────────────────────────────────────
+document.getElementById('reset-btn').addEventListener('click', () => {
+  const email = document.getElementById('reset-email').value.trim();
+  clearBanner('reset-banner');
+  if (!email) return showBanner('reset-banner', 'Please enter your email address.');
+  // In a no-DB setup, just show an instruction message
+  showBanner('reset-banner',
+    'Password reset is handled by your administrator. Please contact support or create a new account.',
+    'success');
+});
+
+// ── Particles ──────────────────────────────────────────────────
+const container = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*40}%;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*6}s;opacity:0`;
+  container.appendChild(p);
+}
+</script>
+</body>
+</html>

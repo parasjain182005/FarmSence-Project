@@ -1,0 +1,3636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FarmSense – AI-powered crop advisory delivering personalized, actionable recommendations to improve farmer productivity and sustainability."
+    />
+    <meta name="theme-color" content="#16a34a" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>FarmSense: AI-Powered Precision Agriculture</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --green-950: #052e16;
+        --green-900: #14532d;
+        --green-800: #166534;
+        --green-700: #15803d;
+        --green-600: #16a34a;
+        --green-400: #4ade80;
+        --gold: #d97706;
+        --gold-light: #fbbf24;
+        --surface: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.12);
+        --card-bg: rgba(255, 255, 255, 0.97);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #071a0e 0%,
+          #0d2b18 40%,
+          #0f3622 70%,
+          #0a1f12 100%
+        );
+        background-attachment: fixed;
+        color: #e7f3ec;
+        min-height: 100vh;
+      }
+
+      /* ─── Animated background mesh ─── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 20% 10%,
+            rgba(21, 128, 61, 0.18) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 80% 80%,
+            rgba(217, 119, 6, 0.08) 0%,
+            transparent 55%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      main,
+      header,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ─── Chart containers ─── */
+      .chart-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+      }
+      @media (min-width: 768px) {
+        .chart-container {
+          height: 380px;
+        }
+      }
+      .donut-container {
+        position: relative;
+        width: 130px;
+        height: 130px;
+      }
+
+      /* ─── Glass card ─── */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .glass-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(74, 222, 128, 0.15);
+        border-color: rgba(74, 222, 128, 0.2);
+      }
+
+      /* ─── White section card ─── */
+      .section-card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 24px;
+        box-shadow:
+          0 8px 40px rgba(0, 0, 0, 0.35),
+          0 1px 0 rgba(255, 255, 255, 0.1) inset;
+        color: #1c2b22;
+      }
+
+      /* ─── Gradient text ─── */
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #4ade80 0%,
+          #86efac 50%,
+          #bbf7d0 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .gradient-text-gold {
+        background: linear-gradient(135deg, #fbbf24, #d97706);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ─── Buttons ─── */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 28px;
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(22, 163, 74, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.15),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(22, 163, 74, 0.55);
+      }
+      .btn-primary:hover::after {
+        opacity: 1;
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+      .btn-primary:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #d1fae5;
+        font-weight: 600;
+        font-size: 0.85rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(74, 222, 128, 0.3);
+      }
+
+      /* ─── Inputs ─── */
+      .fs-input {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        color: #e7f3ec;
+        font-size: 0.9rem;
+        font-family: inherit;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+        outline: none;
+      }
+      .fs-input::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .fs-input:focus {
+        border-color: rgba(74, 222, 128, 0.5);
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+      }
+      .fs-input option {
+        background: #0f2e1a;
+        color: #d1fae5;
+      }
+
+      /* ─── Labels ─── */
+      .fs-label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #86efac;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      /* ─── Flow step tooltips ─── */
+      .flow-step {
+        position: relative;
+      }
+      .flow-step:hover .flow-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+      .flow-tooltip {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        width: 230px;
+        background: rgba(5, 46, 22, 0.95);
+        backdrop-filter: blur(12px);
+        color: #d1fae5;
+        font-size: 0.8rem;
+        border-radius: 12px;
+        padding: 12px 16px;
+        border: 1px solid rgba(74, 222, 128, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s,
+          transform 0.25s,
+          visibility 0.25s;
+        z-index: 20;
+        pointer-events: none;
+        white-space: normal;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      }
+      .flow-tooltip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 7px solid transparent;
+        border-top-color: rgba(5, 46, 22, 0.95);
+      }
+
+      /* ─── Flow arrows ─── */
+      .flow-arrow-wrap {
+        display: none;
+        align-items: center;
+        color: #4ade80;
+        font-size: 1.5rem;
+      }
+      @media (min-width: 768px) {
+        .flow-arrow-wrap {
+          display: flex;
+        }
+      }
+
+      /* ─── Nav ─── */
+      .nav-link {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: rgba(209, 250, 229, 0.7);
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .nav-link:hover {
+        color: #4ade80;
+      }
+      .nav-link.active {
+        color: #4ade80;
+        border-bottom-color: #4ade80;
+        font-weight: 600;
+      }
+
+      /* ─── Mobile menu ─── */
+      #mobile-menu {
+        display: none;
+      }
+      #mobile-menu.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ─── AI output prose ─── */
+      .ai-output p {
+        margin-bottom: 0.75rem;
+        line-height: 1.7;
+      }
+      .ai-output ul {
+        list-style: disc;
+        padding-left: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+      .ai-output li {
+        margin-bottom: 0.3rem;
+      }
+      .ai-output strong {
+        font-weight: 700;
+        color: #15803d;
+      }
+      .ai-output h4 {
+        color: #15803d;
+      }
+
+      /* ─── Task calendar cards ─── */
+      .day-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 1.1rem;
+        border-left: 4px solid #16a34a;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .day-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      /* ─── Image preview ─── */
+      #image-preview {
+        max-height: 220px;
+        object-fit: contain;
+        border-radius: 12px;
+        display: none;
+        border: 2px solid rgba(74, 222, 128, 0.25);
+      }
+
+      /* ─── Spinner ─── */
+      .spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 3px solid rgba(74, 222, 128, 0.2);
+        border-top-color: #4ade80;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ─── Fade-in on scroll ─── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─── Section headings ─── */
+      .section-eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4ade80;
+        background: rgba(74, 222, 128, 0.1);
+        border: 1px solid rgba(74, 222, 128, 0.2);
+        border-radius: 99px;
+        padding: 4px 14px;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #fff;
+      }
+      .section-sub {
+        font-size: 1rem;
+        color: rgba(209, 250, 229, 0.65);
+        max-width: 600px;
+        line-height: 1.7;
+      }
+
+      /* ─── Impact-btn active ─── */
+      .impact-btn {
+        padding: 8px 20px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .impact-btn.active-btn {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
+      }
+      .impact-btn.inactive-btn {
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(209, 250, 229, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .impact-btn.inactive-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      /* ─── Scrollbar ─── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #071a0e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #16a34a;
+        border-radius: 99px;
+      }
+
+      /* ─── Scroll Progress Bar ─── */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #4ade80, #fbbf24, #4ade80);
+        background-size: 200% 100%;
+        animation: shimmer-bar 2s linear infinite;
+        z-index: 9999;
+        transition: width 0.1s linear;
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+      }
+      @keyframes shimmer-bar {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      /* ─── Toast Notifications ─── */
+      #toast-container {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+      }
+      .toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border-radius: 14px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #fff;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        animation: toast-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        max-width: 360px;
+      }
+      .toast.success {
+        background: linear-gradient(135deg, rgba(22, 163, 74, 0.92), rgba(21, 128, 61, 0.92));
+        border: 1px solid rgba(74, 222, 128, 0.3);
+      }
+      .toast.error {
+        background: linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(185, 28, 28, 0.92));
+        border: 1px solid rgba(248, 113, 113, 0.3);
+      }
+      .toast.info {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(29, 78, 216, 0.92));
+        border: 1px solid rgba(96, 165, 250, 0.3);
+      }
+      .toast-exit {
+        animation: toast-out 0.3s ease forwards;
+      }
+      @keyframes toast-in {
+        from { opacity: 0; transform: translateX(100px) scale(0.9); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      @keyframes toast-out {
+        to { opacity: 0; transform: translateX(100px) scale(0.9); }
+      }
+
+      /* ─── Animated Counters ─── */
+      .counter-value {
+        display: inline-block;
+        transition: all 0.5s ease;
+      }
+
+      /* ─── Shimmer Loading ─── */
+      .shimmer {
+        background: linear-gradient(90deg, #f0fdf4 25%, #dcfce7 50%, #f0fdf4 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        border-radius: 8px;
+      }
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      /* ─── Particle dots (hero) ─── */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(74, 222, 128, 0.3);
+        animation: float-particle linear infinite;
+        pointer-events: none;
+      }
+      @keyframes float-particle {
+        0% { transform: translateY(0) scale(1); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-300px) scale(0); opacity: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" style="width: 0%"></div>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- ══════════════════════ HEADER ══════════════════════ -->
+    <header
+      style="
+        background: rgba(5, 20, 10, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+      "
+      class="sticky top-0 z-50"
+    >
+      <nav
+        class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center"
+      >
+        <h1
+          class="text-xl font-extrabold flex items-center gap-2"
+          style="color: #4ade80; letter-spacing: -0.02em"
+        >
+          <span style="font-size: 1.4rem">🌿</span> FarmSense
+          <span
+            style="
+              font-size: 0.6rem;
+              font-weight: 700;
+              letter-spacing: 0.1em;
+              background: linear-gradient(135deg, #fbbf24, #d97706);
+              color: #000;
+              padding: 2px 8px;
+              border-radius: 99px;
+              vertical-align: middle;
+            "
+            >AI</span
+          >
+        </h1>
+
+        <!-- Desktop nav -->
+        <div class="hidden lg:flex space-x-6">
+          <a href="#weather" class="nav-link">Weather</a>
+          <a href="#soil-analyzer" class="nav-link">Soil</a>
+          <a href="#yield-predictor" class="nav-link">Yield</a>
+          <a href="#advisory" class="nav-link">Advisory</a>
+          <a href="#image-analysis" class="nav-link">Image AI</a>
+          <a href="#market-analysis" class="nav-link">Market</a>
+          <a href="#govt-schemes" class="nav-link">Schemes</a>
+          <a href="#task-calendar" class="nav-link">Tasks</a>
+        </div>
+
+        <!-- Language toggle + User avatar + logout -->
+        <div class="flex items-center gap-3">
+          <button
+            id="lang-toggle"
+            title="Toggle Language"
+            onclick="toggleLang()"
+            style="
+              font-size: 0.75rem;
+              font-weight: 700;
+              padding: 5px 12px;
+              border-radius: 99px;
+              background: rgba(74, 222, 128, 0.1);
+              border: 1px solid rgba(74, 222, 128, 0.25);
+              color: #4ade80;
+              cursor: pointer;
+              transition: all 0.2s;
+              letter-spacing: 0.05em;
+            "
+          >
+            🇮🇳 HI
+          </button>
+          <div id="user-avatar" class="hidden items-center gap-2">
+            <div
+              id="avatar-pic"
+              style="
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #15803d, #4ade80);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                font-weight: 700;
+                font-size: 0.8rem;
+                border: 2px solid rgba(74, 222, 128, 0.4);
+              "
+            ></div>
+            <span
+              id="user-name"
+              class="hidden sm:block text-sm font-medium max-w-[120px] truncate"
+              style="color: #d1fae5"
+            ></span>
+            <button
+              id="logout-btn"
+              title="Sign out"
+              aria-label="Sign out"
+              style="
+                color: rgba(209, 250, 229, 0.5);
+                padding: 6px;
+                border-radius: 8px;
+                background: transparent;
+                border: none;
+                cursor: pointer;
+                transition: all 0.2s;
+              "
+              onmouseover="
+                this.style.color = '#f87171';
+                this.style.background = 'rgba(248,113,113,0.1)';
+              "
+              onmouseout="
+                this.style.color = 'rgba(209,250,229,0.5)';
+                this.style.background = 'transparent';
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.8"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+                />
+              </svg>
+            </button>
+          </div>
+          <button
+            id="hamburger-btn"
+            class="lg:hidden p-2 rounded-lg focus:outline-none"
+            aria-label="Toggle menu"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 5px;
+              background: rgba(255, 255, 255, 0.06);
+              border: 1px solid rgba(255, 255, 255, 0.1);
+            "
+          >
+            <span
+              style="
+                display: block;
+                width: 20px;
+                height: 2px;
+                background: #4ade80;
+                border-radius: 2px;
+              "
+            ></span>
+            <span
+              style="
+                display: block;
+                width: 20px;
+                height: 2px;
+                background: #4ade80;
+                border-radius: 2px;
+              "
+            ></span>
+            <span
+              style="
+                display: block;
+                width: 14px;
+                height: 2px;
+                background: #4ade80;
+                border-radius: 2px;
+              "
+            ></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile dropdown menu -->
+      <div
+        id="mobile-menu"
+        class="lg:hidden px-6 pb-4 gap-1"
+        style="border-top: 1px solid rgba(74, 222, 128, 0.1)"
+      >
+        <a
+          href="#weather"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >🌦 Weather</a
+        >
+        <a
+          href="#soil-analyzer"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >🧪 Soil Analyzer</a
+        >
+        <a
+          href="#yield-predictor"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >📈 Yield Predictor</a
+        >
+        <a
+          href="#advisory"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >🤖 AI Advisory</a
+        >
+        <a
+          href="#image-analysis"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >📷 Image Analysis</a
+        >
+        <a
+          href="#market-analysis"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >💹 Market Insights</a
+        >
+        <a
+          href="#govt-schemes"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >🏛️ Govt Schemes</a
+        >
+        <a
+          href="#task-calendar"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >📅 Task Calendar</a
+        >
+        <a
+          href="#diagnoses"
+          class="block py-2 nav-link"
+          onclick="closeMobileMenu()"
+          >📊 Disease History</a
+        >
+      </div>
+    </header>
+
+    <!-- ══════════════════════ MAIN ══════════════════════ -->
+    <!-- HERO -->
+    <section
+      style="
+        padding: 80px 0 60px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: -60px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 600px;
+          height: 300px;
+          background: radial-gradient(
+            ellipse,
+            rgba(21, 128, 61, 0.25) 0%,
+            transparent 70%
+          );
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        class="container mx-auto px-4 sm:px-6"
+        style="position: relative; z-index: 1"
+      >
+        <div
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: 99px;
+            padding: 6px 18px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #4ade80;
+            margin-bottom: 24px;
+          "
+        >
+          <span
+            style="
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              background: #4ade80;
+              animation: pulse-dot 1.5s ease-in-out infinite;
+            "
+          ></span>
+          AI-Powered Agriculture
+        </div>
+        <style>
+          @keyframes pulse-dot {
+            0%,
+            100% {
+              opacity: 1;
+              transform: scale(1);
+            }
+            50% {
+              opacity: 0.5;
+              transform: scale(1.4);
+            }
+          }
+        </style>
+        <h2
+          style="
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 20px;
+          "
+        >
+          Grow Smarter with <br />
+          <span
+            style="
+              background: linear-gradient(135deg, #4ade80, #86efac, #fbbf24);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            "
+            >AI-Driven Insights</span
+          >
+        </h2>
+        <p
+          style="
+            max-width: 560px;
+            margin: 0 auto 40px;
+            font-size: 1.05rem;
+            color: rgba(209, 250, 229, 0.7);
+            line-height: 1.7;
+          "
+        >
+          FarmSense delivers real-time, personalized crop advisory powered by AI
+          — turning complex agricultural data into simple, actionable decisions.
+        </p>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+          "
+        >
+          <a href="#dashboard" class="btn-primary">Explore Dashboard →</a>
+          <a href="#advisory" class="btn-secondary">Try AI Advisory</a>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+          "
+        >
+          <div style="text-align: center">
+            <div
+              style="
+                font-size: 2rem;
+                font-weight: 800;
+                background: linear-gradient(135deg, #4ade80, #86efac);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+              "
+            >
+              35%+
+            </div>
+            <div
+              style="
+                font-size: 0.8rem;
+                color: rgba(209, 250, 229, 0.55);
+                font-weight: 500;
+              "
+            >
+              Yield Increase
+            </div>
+          </div>
+          <div style="width: 1px; background: rgba(255, 255, 255, 0.1)"></div>
+          <div style="text-align: center">
+            <div
+              style="
+                font-size: 2rem;
+                font-weight: 800;
+                background: linear-gradient(135deg, #4ade80, #86efac);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+              "
+            >
+              20%
+            </div>
+            <div
+              style="
+                font-size: 0.8rem;
+                color: rgba(209, 250, 229, 0.55);
+                font-weight: 500;
+              "
+            >
+              Water Saved
+            </div>
+          </div>
+          <div style="width: 1px; background: rgba(255, 255, 255, 0.1)"></div>
+          <div style="text-align: center">
+            <div
+              style="
+                font-size: 2rem;
+                font-weight: 800;
+                background: linear-gradient(135deg, #fbbf24, #d97706);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+              "
+            >
+              10K+
+            </div>
+            <div
+              style="
+                font-size: 0.8rem;
+                color: rgba(209, 250, 229, 0.55);
+                font-weight: 500;
+              "
+            >
+              Farmers Helped
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main
+      class="container mx-auto px-4 sm:px-6 pb-20"
+      style="display: flex; flex-direction: column; gap: 5rem"
+    >
+      <!-- GLOBAL CROP SELECTOR -->
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 16px;
+          padding: 20px 24px;
+          background: rgba(255, 255, 255, 0.04);
+          backdrop-filter: blur(16px);
+          border: 1px solid rgba(74, 222, 128, 0.15);
+          border-radius: 16px;
+          flex-wrap: wrap;
+          margin-bottom: -2rem;
+        "
+      >
+        <label
+          for="crop-select"
+          style="
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #4ade80;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+          "
+          >🌾 Active Crop</label
+        >
+        <select
+          id="crop-select"
+          style="
+            padding: 10px 24px 10px 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(74, 222, 128, 0.3);
+            border-radius: 12px;
+            color: #d1fae5;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+            min-width: 170px;
+            transition: border-color 0.2s;
+          "
+          onfocus="this.style.borderColor = '#4ade80'"
+          onblur="this.style.borderColor = 'rgba(74,222,128,0.3)'"
+        >
+          <option>Wheat</option>
+          <option>Rice</option>
+          <option>Maize</option>
+          <option>Sugarcane</option>
+          <option>Cotton</option>
+          <option>Soybean</option>
+          <option>Groundnut</option>
+          <option>Mustard</option>
+        </select>
+        <span style="font-size: 0.78rem; color: rgba(209, 250, 229, 0.4)"
+          >All AI modules below use this crop</span
+        >
+      </div>
+
+      <!-- WEATHER WIDGET -->
+      <section
+        id="weather"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">🌦 Live Weather</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            Real-Time Farm Weather
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Live conditions at your farm location — auto-detected or search by
+            city.
+          </p>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+          "
+        >
+          <input
+            id="weather-city"
+            type="text"
+            placeholder="Enter city (e.g. Bhopal)"
+            style="
+              flex: 1;
+              min-width: 200px;
+              padding: 11px 14px;
+              border: 1.5px solid #d1fae5;
+              border-radius: 12px;
+              font-size: 0.9rem;
+              font-family: inherit;
+              outline: none;
+              background: #f0fdf4;
+              color: #1c2b22;
+              transition: border-color 0.2s;
+            "
+            onfocus="this.style.borderColor = '#16a34a'"
+            onblur="this.style.borderColor = '#d1fae5'"
+          />
+          <button
+            id="weather-city-btn"
+            class="btn-primary"
+            style="padding: 11px 20px; white-space: nowrap"
+          >
+            Search City
+          </button>
+          <button
+            id="weather-gps-btn"
+            class="btn-primary"
+            style="
+              padding: 11px 16px;
+              background: linear-gradient(135deg, #0369a1, #0284c7);
+            "
+            title="Use my location"
+          >
+            📍 Auto
+          </button>
+        </div>
+        <div
+          id="weather-loading"
+          class="hidden"
+          style="
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            padding: 12px;
+          "
+        >
+          <span class="spinner"></span> Fetching weather…
+        </div>
+        <div
+          id="weather-output"
+          class="hidden"
+          style="max-width: 820px; margin: 0 auto"
+        >
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              gap: 14px;
+            "
+          >
+            <div class="glass-card" style="padding: 18px; text-align: center">
+              <div style="font-size: 2.5rem" id="w-icon">🌤</div>
+              <div
+                id="w-temp"
+                style="font-size: 1.8rem; font-weight: 800; color: #1c2b22"
+              >
+                --°C
+              </div>
+              <div
+                id="w-desc"
+                style="
+                  font-size: 0.78rem;
+                  color: #4b6a55;
+                  text-transform: capitalize;
+                "
+              >
+                --
+              </div>
+              <div
+                id="w-city"
+                style="font-size: 0.72rem; color: #9ca3af; margin-top: 4px"
+              >
+                --
+              </div>
+            </div>
+            <div class="glass-card" style="padding: 18px; text-align: center">
+              <div style="font-size: 1.5rem">💧</div>
+              <div
+                id="w-humid"
+                style="font-size: 1.4rem; font-weight: 800; color: #1c2b22"
+              >
+                --%
+              </div>
+              <div style="font-size: 0.78rem; color: #4b6a55">Humidity</div>
+            </div>
+            <div class="glass-card" style="padding: 18px; text-align: center">
+              <div style="font-size: 1.5rem">💨</div>
+              <div
+                id="w-wind"
+                style="font-size: 1.4rem; font-weight: 800; color: #1c2b22"
+              >
+                -- m/s
+              </div>
+              <div style="font-size: 0.78rem; color: #4b6a55">Wind Speed</div>
+            </div>
+            <div class="glass-card" style="padding: 18px; text-align: center">
+              <div style="font-size: 1.5rem">🌧</div>
+              <div
+                id="w-rain"
+                style="font-size: 1.4rem; font-weight: 800; color: #1c2b22"
+              >
+                -- mm
+              </div>
+              <div style="font-size: 0.78rem; color: #4b6a55">Rain (1h)</div>
+            </div>
+            <div class="glass-card" style="padding: 18px; text-align: center">
+              <div style="font-size: 1.5rem">👁</div>
+              <div
+                id="w-vis"
+                style="font-size: 1.4rem; font-weight: 800; color: #1c2b22"
+              >
+                -- km
+              </div>
+              <div style="font-size: 0.78rem; color: #4b6a55">Visibility</div>
+            </div>
+          </div>
+          <div
+            id="w-ai-tip"
+            class="ai-output"
+            style="
+              margin-top: 16px;
+              padding: 14px;
+              background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+              border: 1.5px solid #bbf7d0;
+              border-radius: 14px;
+              color: #1c2b22;
+              font-size: 0.9rem;
+            "
+          ></div>
+        </div>
+      </section>
+
+      <!-- SOIL HEALTH ANALYZER -->
+      <section
+        id="soil-analyzer"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">🧪 Soil Science</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            AI Soil Health Analyzer
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Enter your soil test report — get instant AI diagnosis and
+            fertilizer recommendations.
+          </p>
+        </div>
+        <div style="max-width: 640px; margin: 0 auto">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+              gap: 12px;
+              margin-bottom: 16px;
+            "
+          >
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Nitrogen (kg/ha)</label
+              >
+              <input
+                id="soil-n"
+                type="number"
+                placeholder="e.g. 280"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Phosphorus (kg/ha)</label
+              >
+              <input
+                id="soil-p"
+                type="number"
+                placeholder="e.g. 24"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Potassium (kg/ha)</label
+              >
+              <input
+                id="soil-k"
+                type="number"
+                placeholder="e.g. 180"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >pH Level</label
+              >
+              <input
+                id="soil-ph"
+                type="number"
+                step="0.1"
+                placeholder="e.g. 6.5"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Moisture %</label
+              >
+              <input
+                id="soil-moisture"
+                type="number"
+                placeholder="e.g. 35"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+          </div>
+          <!-- NPK Visual Bars -->
+          <div
+            style="
+              margin-bottom: 16px;
+              padding: 16px;
+              background: #f0fdf4;
+              border-radius: 12px;
+              border: 1px solid #d1fae5;
+            "
+          >
+            <p
+              style="
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: #15803d;
+                margin-bottom: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+              "
+            >
+              NPK Preview
+            </p>
+            <div style="margin-bottom: 8px">
+              <span style="font-size: 0.78rem; color: #4b6a55">N</span>
+              <div
+                style="
+                  height: 8px;
+                  background: #e5e7eb;
+                  border-radius: 99px;
+                  margin-top: 4px;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  id="bar-n"
+                  style="
+                    height: 100%;
+                    width: 0%;
+                    background: linear-gradient(90deg, #16a34a, #4ade80);
+                    border-radius: 99px;
+                    transition: width 0.5s;
+                  "
+                ></div>
+              </div>
+            </div>
+            <div style="margin-bottom: 8px">
+              <span style="font-size: 0.78rem; color: #4b6a55">P</span>
+              <div
+                style="
+                  height: 8px;
+                  background: #e5e7eb;
+                  border-radius: 99px;
+                  margin-top: 4px;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  id="bar-p"
+                  style="
+                    height: 100%;
+                    width: 0%;
+                    background: linear-gradient(90deg, #0284c7, #38bdf8);
+                    border-radius: 99px;
+                    transition: width 0.5s;
+                  "
+                ></div>
+              </div>
+            </div>
+            <div>
+              <span style="font-size: 0.78rem; color: #4b6a55">K</span>
+              <div
+                style="
+                  height: 8px;
+                  background: #e5e7eb;
+                  border-radius: 99px;
+                  margin-top: 4px;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  id="bar-k"
+                  style="
+                    height: 100%;
+                    width: 0%;
+                    background: linear-gradient(90deg, #d97706, #fbbf24);
+                    border-radius: 99px;
+                    transition: width 0.5s;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+          <button
+            id="analyze-soil-btn"
+            class="btn-primary"
+            style="
+              width: 100%;
+              justify-content: center;
+              padding: 14px;
+              font-size: 1rem;
+            "
+          >
+            Analyze Soil 🧪
+          </button>
+          <div
+            id="soil-loading"
+            class="hidden"
+            style="
+              text-align: center;
+              color: #15803d;
+              font-weight: 600;
+              padding: 12px;
+            "
+          >
+            <span class="spinner"></span> Analyzing soil data…
+          </div>
+          <div
+            id="soil-output"
+            class="ai-output hidden"
+            style="
+              margin-top: 16px;
+              padding: 16px;
+              background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+              border: 1.5px solid #bbf7d0;
+              border-radius: 14px;
+              color: #1c2b22;
+              font-size: 0.9rem;
+            "
+          ></div>
+        </div>
+      </section>
+
+      <!-- YIELD PREDICTOR -->
+      <section
+        id="yield-predictor"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">📈 Prediction</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            AI Yield Predictor
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Predict your harvest and potential revenue — with vs. without
+            FarmSense optimization.
+          </p>
+        </div>
+        <div style="max-width: 640px; margin: 0 auto">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+              gap: 12px;
+              margin-bottom: 16px;
+            "
+          >
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Crop</label
+              >
+              <select
+                id="yield-crop"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+              >
+                <option>Wheat</option>
+                <option>Rice</option>
+                <option>Maize</option>
+                <option>Sugarcane</option>
+                <option>Cotton</option>
+                <option>Soybean</option>
+                <option>Groundnut</option>
+                <option>Mustard</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Area (acres)</label
+              >
+              <input
+                id="yield-area"
+                type="number"
+                placeholder="e.g. 5"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Season</label
+              >
+              <select
+                id="yield-season"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+              >
+                <option>Kharif</option>
+                <option>Rabi</option>
+                <option>Zaid</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Soil Type</label
+              >
+              <select
+                id="yield-soil"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+              >
+                <option>Loamy</option>
+                <option>Clay</option>
+                <option>Sandy</option>
+                <option>Black Cotton</option>
+                <option>Red</option>
+                <option>Alluvial</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >Irrigation</label
+              >
+              <select
+                id="yield-irrigation"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+              >
+                <option>Canal</option>
+                <option>Drip</option>
+                <option>Sprinkler</option>
+                <option>Rainwater</option>
+                <option>Tube Well</option>
+              </select>
+            </div>
+            <div>
+              <label
+                style="
+                  display: block;
+                  font-size: 0.75rem;
+                  font-weight: 700;
+                  color: #15803d;
+                  margin-bottom: 5px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                "
+                >State</label
+              >
+              <input
+                id="yield-state"
+                type="text"
+                placeholder="e.g. Madhya Pradesh"
+                style="
+                  width: 100%;
+                  padding: 10px 12px;
+                  border: 1.5px solid #d1fae5;
+                  border-radius: 10px;
+                  font-size: 0.9rem;
+                  font-family: inherit;
+                  outline: none;
+                  background: #f0fdf4;
+                  color: #1c2b22;
+                "
+                onfocus="this.style.borderColor = '#16a34a'"
+                onblur="this.style.borderColor = '#d1fae5'"
+              />
+            </div>
+          </div>
+          <button
+            id="predict-yield-btn"
+            class="btn-primary"
+            style="
+              width: 100%;
+              justify-content: center;
+              padding: 14px;
+              font-size: 1rem;
+            "
+          >
+            Predict Yield 📈
+          </button>
+          <div
+            id="yield-loading"
+            class="hidden"
+            style="
+              text-align: center;
+              color: #15803d;
+              font-weight: 600;
+              padding: 12px;
+            "
+          >
+            <span class="spinner"></span> Calculating prediction…
+          </div>
+          <div
+            id="yield-output"
+            class="ai-output hidden"
+            style="
+              margin-top: 16px;
+              padding: 16px;
+              background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+              border: 1.5px solid #bbf7d0;
+              border-radius: 14px;
+              color: #1c2b22;
+              font-size: 0.9rem;
+            "
+          ></div>
+        </div>
+      </section>
+
+      <!-- AI ADVISORY -->
+      <section
+        id="advisory"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">🤖 AI Advisory</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            ✨ AI Crop Advisory
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Describe a problem you are facing with your crops, and our AI will
+            provide expert advice.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+          <div style="position: relative">
+            <textarea
+              id="advisory-input"
+              rows="4"
+              style="
+                width: 100%;
+                padding: 14px 16px;
+                padding-right: 52px;
+                border: 1.5px solid #d1fae5;
+                border-radius: 14px;
+                font-size: 0.9rem;
+                font-family: inherit;
+                resize: none;
+                outline: none;
+                transition:
+                  border-color 0.2s,
+                  box-shadow 0.2s;
+                background: #f0fdf4;
+                color: #1c2b22;
+              "
+              onfocus="
+                this.style.borderColor = '#16a34a';
+                this.style.boxShadow = '0 0 0 3px rgba(22,163,74,0.12)';
+              "
+              onblur="
+                this.style.borderColor = '#d1fae5';
+                this.style.boxShadow = 'none';
+              "
+              placeholder="e.g., 'My wheat crop has yellowing leaves and brown spots. What should I do?'"
+            ></textarea>
+            <button
+              id="mic-btn"
+              title="Voice Input"
+              onclick="startVoice()"
+              style="
+                position: absolute;
+                right: 10px;
+                top: 10px;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #16a34a, #4ade80);
+                border: none;
+                cursor: pointer;
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+                box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+              "
+              onmouseover="this.style.transform = 'scale(1.1)'"
+              onmouseout="this.style.transform = 'scale(1)'"
+            >
+              🎤
+            </button>
+          </div>
+          <button
+            id="generate-advisory"
+            class="btn-primary"
+            style="
+              width: 100%;
+              justify-content: center;
+              padding: 14px;
+              font-size: 1rem;
+            "
+          >
+            Get Expert Advice ✨
+          </button>
+          <div
+            id="advisory-loading"
+            class="hidden"
+            style="
+              text-align: center;
+              color: #15803d;
+              font-weight: 600;
+              padding: 8px;
+            "
+          >
+            <span class="spinner"></span> Generating advice…
+          </div>
+          <div
+            id="advisory-output"
+            class="ai-output"
+            style="
+              padding: 16px;
+              background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+              border: 1.5px solid #bbf7d0;
+              border-radius: 14px;
+              color: #1c2b22;
+              font-size: 0.9rem;
+              min-height: 40px;
+            "
+          ></div>
+        </div>
+      </section>
+
+      <!-- IMAGE ANALYSIS -->
+      <section
+        id="image-analysis"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">📷 Vision AI</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            ✨ AI Crop Image Analysis
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Upload a photo of your crop to get an instant AI diagnosis of pests
+            or diseases.
+          </p>
+        </div>
+        <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+          <label
+            for="image-upload"
+            style="
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              padding: 40px 20px;
+              border: 2px dashed #bbf7d0;
+              border-radius: 16px;
+              cursor: pointer;
+              transition: all 0.2s;
+              background: #f0fdf4;
+            "
+            onmouseover="
+              this.style.borderColor = '#16a34a';
+              this.style.background = '#dcfce7';
+            "
+            onmouseout="
+              this.style.borderColor = '#bbf7d0';
+              this.style.background = '#f0fdf4';
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#16a34a"
+              style="width: 44px; height: 44px; margin-bottom: 10px"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"
+              />
+            </svg>
+            <span style="color: #15803d; font-size: 0.9rem; font-weight: 600"
+              >Drag &amp; drop or click to upload</span
+            >
+            <span style="color: #6b7280; font-size: 0.78rem; margin-top: 4px"
+              >PNG, JPG, WEBP supported</span
+            >
+            <input
+              id="image-upload"
+              type="file"
+              accept="image/*"
+              class="hidden"
+            />
+          </label>
+          <img id="image-preview" src="" alt="Crop preview" class="mx-auto" />
+          <button
+            id="analyze-image-btn"
+            class="btn-primary"
+            style="
+              width: 100%;
+              justify-content: center;
+              padding: 14px;
+              font-size: 1rem;
+            "
+            disabled
+          >
+            Analyze Image ✨
+          </button>
+          <div
+            id="image-loading"
+            class="hidden"
+            style="
+              text-align: center;
+              color: #15803d;
+              font-weight: 600;
+              padding: 8px;
+            "
+          >
+            <span class="spinner"></span> Analyzing image…
+          </div>
+          <div
+            id="image-output"
+            class="ai-output hidden"
+            style="
+              padding: 16px;
+              background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+              border: 1.5px solid #bbf7d0;
+              border-radius: 14px;
+              color: #1c2b22;
+              font-size: 0.9rem;
+            "
+          ></div>
+        </div>
+      </section>
+
+      <!-- DISEASE HISTORY -->
+      <section
+        id="diagnoses"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">📊 History</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            Disease Diagnosis History
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Your past crop diagnoses — track patterns and prevent recurring
+            problems.
+          </p>
+        </div>
+        <div
+          id="diagnoses-loading"
+          style="
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            padding: 12px;
+          "
+        >
+          <span class="spinner"></span> Loading history…
+        </div>
+        <div
+          id="diagnoses-list"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+          "
+        ></div>
+        <p
+          id="diagnoses-empty"
+          class="hidden"
+          style="
+            text-align: center;
+            color: #9ca3af;
+            font-style: italic;
+            padding: 24px;
+          "
+        >
+          No diagnoses yet. Analyze a crop image to get started.
+        </p>
+      </section>
+
+      <!-- MARKET ANALYSIS -->
+      <section
+        id="market-analysis"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">📈 Market</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            ✨ AI Market Insights
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Get up-to-date market information for your crop to help with selling
+            and planning.
+          </p>
+        </div>
+        <div
+          style="display: flex; justify-content: center; margin-bottom: 16px"
+        >
+          <button
+            id="get-market-insights"
+            class="btn-primary"
+            style="font-size: 1rem; padding: 14px 32px"
+          >
+            Get Market Insights for <span id="market-crop-name">Wheat</span> ✨
+          </button>
+        </div>
+        <div
+          id="market-loading"
+          class="hidden"
+          style="
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            padding: 12px;
+          "
+        >
+          <span class="spinner"></span> Fetching market data…
+        </div>
+        <div
+          id="market-output"
+          class="ai-output"
+          style="
+            padding: 16px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1.5px solid #bbf7d0;
+            border-radius: 14px;
+            color: #1c2b22;
+            font-size: 0.9rem;
+            margin-top: 16px;
+            min-height: 40px;
+          "
+        ></div>
+      </section>
+
+      <!-- GOVT SCHEMES -->
+      <section
+        id="govt-schemes"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">🏛️ Government</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            ✨ AI Scheme Advisor
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Discover beneficial government schemes and subsidies for your farm.
+          </p>
+        </div>
+        <div
+          style="display: flex; justify-content: center; margin-bottom: 16px"
+        >
+          <button
+            id="get-schemes"
+            class="btn-primary"
+            style="font-size: 1rem; padding: 14px 32px"
+          >
+            Find Schemes for <span id="schemes-crop-name">Wheat</span> ✨
+          </button>
+        </div>
+        <div
+          id="schemes-loading"
+          class="hidden"
+          style="
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            padding: 12px;
+          "
+        >
+          <span class="spinner"></span> Finding suitable schemes…
+        </div>
+        <div
+          id="schemes-output"
+          class="ai-output"
+          style="
+            padding: 16px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1.5px solid #bbf7d0;
+            border-radius: 14px;
+            color: #1c2b22;
+            font-size: 0.9rem;
+            margin-top: 16px;
+            min-height: 40px;
+          "
+        ></div>
+      </section>
+
+      <!-- TASK CALENDAR -->
+      <section
+        id="task-calendar"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">📅 Planning</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            ✨ AI-Powered Task Calendar
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.95rem; margin-top: 8px">
+            Get a personalized 7-day task list to manage your farm efficiently.
+          </p>
+        </div>
+        <div
+          style="display: flex; justify-content: center; margin-bottom: 16px"
+        >
+          <button
+            id="generate-tasks"
+            class="btn-primary"
+            style="font-size: 1rem; padding: 14px 32px"
+          >
+            Generate Tasks for <span id="task-crop-name">Wheat</span> ✨
+          </button>
+        </div>
+        <div
+          id="tasks-loading"
+          class="hidden"
+          style="
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            padding: 12px;
+          "
+        >
+          <span class="spinner"></span> Generating your weekly plan…
+        </div>
+        <div id="tasks-output" style="margin-top: 16px"></div>
+      </section>
+
+      <!-- FIREBASE / PRODUCE LISTING -->
+      <section
+        id="produce-section"
+        class="section-card fade-in"
+        style="padding: 2rem 2.5rem"
+      >
+        <div style="text-align: center; margin-bottom: 2rem">
+          <div class="section-eyebrow">👨‍🌾 My Farm</div>
+          <h2
+            style="
+              font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+              font-weight: 800;
+              color: #1c2b22;
+            "
+          >
+            Farm Produce Listing
+          </h2>
+          <p style="color: #4b6a55; font-size: 0.9rem; margin-top: 8px">
+            Add your produce and it will be saved in real-time.<br />
+            Your ID:
+            <span
+              id="userIdDisplay"
+              style="
+                font-family: monospace;
+                background: #f0fdf4;
+                border: 1px solid #d1fae5;
+                padding: 2px 8px;
+                border-radius: 6px;
+                font-size: 0.82rem;
+              "
+              >Loading…</span
+            >
+            <span
+              style="
+                display: block;
+                font-size: 0.75rem;
+                color: #9ca3af;
+                margin-top: 4px;
+              "
+              >Saved to your account — persists across sessions.</span
+            >
+          </p>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 600px;
+            margin: 0 auto 24px;
+          "
+        >
+          <div style="display: flex; gap: 10px; flex-wrap: wrap">
+            <input
+              type="text"
+              id="produceName"
+              placeholder="Produce Name"
+              style="
+                flex: 1;
+                min-width: 140px;
+                padding: 12px 14px;
+                border: 1.5px solid #d1fae5;
+                border-radius: 12px;
+                font-size: 0.9rem;
+                font-family: inherit;
+                outline: none;
+                background: #f0fdf4;
+                color: #1c2b22;
+                transition: border-color 0.2s;
+              "
+              onfocus="this.style.borderColor = '#16a34a'"
+              onblur="this.style.borderColor = '#d1fae5'"
+            />
+            <input
+              type="number"
+              id="produceQuantity"
+              placeholder="Qty (kg)"
+              min="0"
+              style="
+                width: 110px;
+                padding: 12px 14px;
+                border: 1.5px solid #d1fae5;
+                border-radius: 12px;
+                font-size: 0.9rem;
+                font-family: inherit;
+                outline: none;
+                background: #f0fdf4;
+                color: #1c2b22;
+                transition: border-color 0.2s;
+              "
+              onfocus="this.style.borderColor = '#16a34a'"
+              onblur="this.style.borderColor = '#d1fae5'"
+            />
+            <button
+              id="addProduceBtn"
+              class="btn-primary"
+              style="white-space: nowrap; padding: 12px 20px"
+            >
+              + Add Produce
+            </button>
+          </div>
+        </div>
+        <div
+          style="
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1.5px solid #bbf7d0;
+            border-radius: 14px;
+          "
+        >
+          <h3
+            style="
+              font-size: 0.95rem;
+              font-weight: 700;
+              color: #15803d;
+              margin-bottom: 12px;
+            "
+          >
+            🌾 My Listings
+          </h3>
+          <ul
+            id="produceListItems"
+            style="
+              list-style: none;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              font-size: 0.9rem;
+            "
+          >
+            <li style="color: #9ca3af; font-style: italic">
+              No produce listed yet.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      style="
+        background: rgba(3, 12, 6, 0.95);
+        border-top: 1px solid rgba(74, 222, 128, 0.1);
+        margin-top: 0;
+      "
+    >
+      <div
+        class="container mx-auto px-6 py-10"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 12px;
+          text-align: center;
+        "
+      >
+        <p style="font-size: 1.3rem; font-weight: 800; color: #4ade80">
+          🌿 FarmSense
+        </p>
+        <p style="font-size: 0.82rem; color: rgba(209, 250, 229, 0.4)">
+          Empowering farmers with AI-driven insights for a more productive,
+          sustainable future.
+        </p>
+        <p style="font-size: 0.78rem; color: rgba(209, 250, 229, 0.3)">
+          References: Ministry of Agriculture &amp; Farmers Welfare, ICAR
+        </p>
+        <p
+          style="
+            font-size: 0.72rem;
+            color: rgba(209, 250, 229, 0.2);
+            margin-top: 4px;
+          "
+        >
+          &copy; 2026 FarmSense. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+    <script>
+      const API = ""; // same origin as the server
+      const FUNCTIONS_BASE = ""; // AI endpoints on same server
+      var currentLang = localStorage.getItem("fs_lang") || "en"; // declared early so all functions can use it
+
+      // ── Auth check — redirect if not logged in ───────────────
+      const token = localStorage.getItem("fs_token");
+      const userJSON = localStorage.getItem("fs_user");
+
+      if (!token) {
+        window.location.href = "/login.html";
+      }
+
+      let currentUser = null;
+      try {
+        currentUser = userJSON ? JSON.parse(userJSON) : null;
+      } catch {}
+
+      // Show user info in header immediately from cache
+      function renderUserHeader(user) {
+        const avatarWrap = document.getElementById("user-avatar");
+        const avatarPic = document.getElementById("avatar-pic");
+        const userName = document.getElementById("user-name");
+        if (!user || !avatarWrap) return;
+        avatarWrap.classList.remove("hidden");
+        avatarWrap.classList.add("flex");
+        const initials = (user.displayName || user.email || "F")
+          .split(" ")
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase()
+          .slice(0, 2);
+        avatarPic.textContent = initials;
+        if (userName)
+          userName.textContent = (
+            user.firstName ||
+            user.displayName ||
+            ""
+          ).split(" ")[0];
+        const userIdEl = document.getElementById("userIdDisplay");
+        if (userIdEl) userIdEl.textContent = user.uid || "—";
+      }
+      if (currentUser) renderUserHeader(currentUser);
+
+      // Verify token with server in background (refresh user data)
+      if (token) {
+        fetch("/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+          .then(async (r) => {
+            const text = await r.text();
+            if (!r.ok) {
+              localStorage.removeItem("fs_token");
+              localStorage.removeItem("fs_user");
+              window.location.href = "/login.html";
+              return null;
+            }
+            try {
+              return text ? JSON.parse(text) : null;
+            } catch {
+              return null;
+            }
+          })
+          .then((data) => {
+            if (!data) return;
+            currentUser = data.user;
+            localStorage.setItem("fs_user", JSON.stringify(currentUser));
+            renderUserHeader(currentUser);
+            loadProduce();
+          })
+          .catch(() => {}); // stay on page if network hiccup
+      }
+
+      // ── Logout ────────────────────────────────────────────────
+      document.getElementById("logout-btn")?.addEventListener("click", () => {
+        localStorage.removeItem("fs_token");
+        localStorage.removeItem("fs_user");
+        window.location.href = "/login.html";
+      });
+
+      // ── Produce listings (backend JSON file) ──────────────────
+      function loadProduce() {
+        fetch("/produce", { headers: { Authorization: `Bearer ${token}` } })
+          .then((r) => r.json())
+          .then((data) => renderProduce(data.produce || []))
+          .catch(() => renderProduce([]));
+      }
+
+      function renderProduce(items) {
+        const ul = document.getElementById("produceListItems");
+        ul.innerHTML = "";
+        if (!items.length) {
+          ul.innerHTML =
+            '<li class="text-stone-400 italic">No produce listed yet.</li>';
+          return;
+        }
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.classList.add(
+            "flex",
+            "justify-between",
+            "items-center",
+            "bg-white",
+            "px-3",
+            "py-2",
+            "rounded-lg",
+            "shadow-sm",
+          );
+          li.innerHTML = `<span>${item.name} — <strong>${item.quantity} kg</strong></span>
+                <button class="delete-btn text-red-400 hover:text-red-600 transition-colors" data-id="${item.id}" title="Delete">✕</button>`;
+          ul.appendChild(li);
+        });
+      }
+
+      async function addProduce() {
+        const nameEl = document.getElementById("produceName");
+        const qtyEl = document.getElementById("produceQuantity");
+        const name = nameEl.value.trim();
+        const quantity = parseFloat(qtyEl.value);
+        if (!name || isNaN(quantity) || quantity < 0) {
+          showToast("Please enter a valid name and quantity.", true);
+          return;
+        }
+        try {
+          const res = await fetch("/produce", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ name, quantity }),
+          });
+          if (res.ok) {
+            nameEl.value = "";
+            qtyEl.value = "";
+            loadProduce();
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      async function deleteProduce(id) {
+        try {
+          await fetch(`/produce/${id}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          loadProduce();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      document
+        .getElementById("addProduceBtn")
+        .addEventListener("click", addProduce);
+      document
+        .getElementById("produceListItems")
+        .addEventListener("click", (e) => {
+          const btn = e.target.closest(".delete-btn");
+          if (btn) deleteProduce(btn.dataset.id);
+        });
+
+      window.addEventListener("load", loadProduce);
+
+
+
+      // ── Render helpers ────────────────────────────────────────
+      function renderText(text, el) {
+        let html = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(
+            /^#{1,3} (.+)$/gm,
+            '<h4 class="font-semibold text-green-800 mt-3 mb-1">$1</h4>',
+          )
+          .replace(/^[-•\*] (.+)$/gm, '<li class="ml-4 list-disc">$1</li>')
+          .replace(/\n\n/g, '</p><p class="mt-2">')
+          .replace(/\n/g, "<br>");
+        el.innerHTML = "<p>" + html + "</p>";
+      }
+
+      async function apiFetch(endpoint, body, outputEl, loadingEl) {
+        if (outputEl) outputEl.innerHTML = "";
+        if (loadingEl) loadingEl.classList.remove("hidden");
+        try {
+          // Auto-inject language preference so server responds in correct language
+          const sendBody = Object.assign({}, body);
+          if (typeof currentLang !== "undefined" && currentLang === "hi") {
+            sendBody.lang = "hi";
+          }
+          const res = await fetch(`${FUNCTIONS_BASE}${endpoint}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(sendBody),
+          });
+          // Safely parse JSON — guard against empty body
+          const text = await res.text();
+          let data = null;
+          try {
+            data = text ? JSON.parse(text) : {};
+          } catch {
+            data = {
+              error: `Invalid response from server (${res.status})`,
+              raw: text.slice(0, 200),
+            };
+          }
+
+          if (!res.ok) {
+            const msg =
+              data?.detail || data?.error || `Server error ${res.status}`;
+            if (outputEl)
+              outputEl.innerHTML = `<p class="text-red-500">⚠️ ${msg}</p>`;
+            return null;
+          }
+          return data;
+        } catch (err) {
+          console.error(`API error [${endpoint}]:`, err);
+          if (outputEl)
+            outputEl.innerHTML = `<p class="text-red-500">⚠️ Cannot reach backend at <code>localhost:3000</code> — is the server running?</p>`;
+          return null;
+        } finally {
+          if (loadingEl) loadingEl.classList.add("hidden");
+        }
+      }
+
+      async function callGeminiAPI(prompt, outputEl, loadingEl) {
+        // Append Hindi instruction to the prompt if Hindi mode is active
+        let finalPrompt = prompt;
+        if (typeof currentLang !== "undefined" && currentLang === "hi") {
+          finalPrompt +=
+            " कृपया हिंदी (देवनागरी) में उत्तर दें। Please respond in Hindi.";
+        }
+        const data = await apiFetch(
+          "/generateContent",
+          { contents: [{ role: "user", parts: [{ text: finalPrompt }] }] },
+          outputEl,
+          loadingEl,
+        );
+        if (!data) return "";
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (outputEl && text) renderText(text, outputEl);
+        return text;
+      }
+
+      // ── Task calendar renderer ────────────────────────────────
+      function renderTaskCalendar(input, container) {
+        let days = Array.isArray(input) ? input : null;
+        if (!days) {
+          const clean = String(input)
+            .replace(/```json|```/g, "")
+            .trim();
+          try {
+            days = JSON.parse(clean);
+          } catch {
+            days = null;
+          }
+        }
+        if (!days || !days.length) {
+          container.innerHTML = `<p class="text-stone-600 text-sm p-4 bg-amber-50 rounded-xl">${input}</p>`;
+          return;
+        }
+        const grid = document.createElement("div");
+        grid.className =
+          "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4";
+        days.forEach((day) => {
+          const card = document.createElement("div");
+          card.className = "day-card";
+          const taskList = Array.isArray(day.tasks)
+            ? day.tasks.map((t) => `<li class="mt-1">${t}</li>`).join("")
+            : `<li>${day.tasks}</li>`;
+          card.innerHTML = `<h4 class="font-semibold text-green-800 mb-2 text-sm uppercase tracking-wide">Day ${day.day}</h4>
+                <ul class="text-sm text-stone-700 list-disc pl-4">${taskList}</ul>`;
+          grid.appendChild(card);
+        });
+        container.innerHTML = "";
+        container.appendChild(grid);
+      }
+
+      // ── Crop selector ────────────────────────────────────────
+      const cropSelect = document.getElementById("crop-select");
+      cropSelect.addEventListener("change", () => {
+        const crop = cropSelect.value;
+        const el1 = document.getElementById("market-crop-name");
+        const el2 = document.getElementById("task-crop-name");
+        const el3 = document.getElementById("schemes-crop-name");
+        if (el1) el1.textContent = crop;
+        if (el2) el2.textContent = crop;
+        if (el3) el3.textContent = crop;
+      });
+
+      // ── Advisory ──────────────────────────────────────────────
+      document
+        .getElementById("generate-advisory")
+        .addEventListener("click", async () => {
+          const userText = document
+            .getElementById("advisory-input")
+            .value.trim();
+          const outputEl = document.getElementById("advisory-output");
+          const loadEl = document.getElementById("advisory-loading");
+          if (!userText) return;
+          const data = await apiFetch(
+            "/advisory",
+            { question: userText, crop: cropSelect.value },
+            outputEl,
+            loadEl,
+          );
+          if (data?.advice) renderText(data.advice, outputEl);
+        });
+
+      // ── Image analysis ────────────────────────────────────────
+      const imageUpload = document.getElementById("image-upload");
+      const analyzeBtn = document.getElementById("analyze-image-btn");
+      const imageOut = document.getElementById("image-output");
+      const imageLoad = document.getElementById("image-loading");
+      const preview = document.getElementById("image-preview");
+
+      imageUpload.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        analyzeBtn.disabled = !file;
+        if (file) {
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = "block";
+        } else {
+          preview.style.display = "none";
+        }
+      });
+
+      analyzeBtn.addEventListener("click", () => {
+        const file = imageUpload.files[0];
+        if (!file) return;
+        imageOut.classList.remove("hidden");
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const base64 = e.target.result.split(",")[1];
+          const data = await apiFetch(
+            "/image/analyze",
+            { image: base64, mimeType: file.type || "image/jpeg", lang: currentLang },
+            imageOut,
+            imageLoad,
+          );
+          if (data?.diagnosis) renderText(data.diagnosis, imageOut);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // ── Market insights ───────────────────────────────────────
+      document
+        .getElementById("get-market-insights")
+        .addEventListener("click", async () => {
+          const crop = cropSelect.value;
+          const outputEl = document.getElementById("market-output");
+          const loadEl = document.getElementById("market-loading");
+          const data = await apiFetch("/market", { crop }, outputEl, loadEl);
+          if (data?.insights) renderText(data.insights, outputEl);
+        });
+
+      // ── Govt Schemes ──────────────────────────────────────────
+      document
+        .getElementById("get-schemes")
+        .addEventListener("click", async () => {
+          const crop = cropSelect.value;
+          const outputEl = document.getElementById("schemes-output");
+          const loadEl = document.getElementById("schemes-loading");
+          // We reuse the advisory endpoint with a specific scheme question
+          const data = await apiFetch(
+            "/advisory",
+            {
+              question: `List the top 3-4 government schemes and subsidies in India that are beneficial for a farmer growing ${crop}. Provide bullet points with scheme name and brief benefit.`,
+              crop,
+            },
+            outputEl,
+            loadEl,
+          );
+          if (data?.advice) renderText(data.advice, outputEl);
+        });
+
+      // ── Task calendar ─────────────────────────────────────────
+      document
+        .getElementById("generate-tasks")
+        .addEventListener("click", async () => {
+          const crop = cropSelect.value;
+          const tasksOut = document.getElementById("tasks-output");
+          const taskLoad = document.getElementById("tasks-loading");
+          tasksOut.innerHTML = "";
+          const data = await apiFetch("/tasks", { crop }, null, taskLoad);
+          if (!data) return;
+          if (data.tasks && Array.isArray(data.tasks))
+            renderTaskCalendar(data.tasks, tasksOut);
+          else if (data.raw) renderTaskCalendar(data.raw, tasksOut);
+        });
+
+
+
+      // ── Scroll-spy ────────────────────────────────────────────
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll("section[id]");
+      window.addEventListener(
+        "scroll",
+        () => {
+          let current = "";
+          sections.forEach((s) => {
+            if (pageYOffset >= s.offsetTop - 120) current = s.id;
+          });
+          navLinks.forEach((a) => {
+            a.classList.toggle(
+              "active",
+              a.getAttribute("href") === `#${current}`,
+            );
+          });
+        },
+        { passive: true },
+      );
+    </script>
+
+    <!-- Hamburger -->
+    <script>
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      hamburgerBtn.addEventListener("click", () =>
+        mobileMenu.classList.toggle("open"),
+      );
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("open");
+      }
+    </script>
+
+    <!-- Fade-in observer -->
+    <script>
+      const fadeEls = document.querySelectorAll(".fade-in");
+      const fadeObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              fadeObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      fadeEls.forEach((el) => fadeObs.observe(el));
+    </script>
+
+    <!-- ── SHARED AUTH FETCH HELPER + NEW FEATURES ── -->
+    <script>
+      // ─── Shared authenticated fetch (works everywhere) ───────────────
+      function authFetch(url, opts = {}) {
+        const tk = localStorage.getItem("fs_token");
+        opts.headers = Object.assign(
+          { Authorization: `Bearer ${tk}` },
+          opts.headers || {},
+        );
+        return fetch(url, opts);
+      }
+
+      // ─── Simple markdown renderer ────────────────────────────────────
+      function marked(text) {
+        if (!text) return "";
+        return text
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(
+            /^#{1,3}\s+(.+)$/gm,
+            '<strong style="color:#15803d;">$1</strong>',
+          )
+          .replace(
+            /^\*\s+(.+)$/gm,
+            '<li style="margin-left:16px;margin-bottom:4px;">$1</li>',
+          )
+          .replace(
+            /^\d+\.\s+(.+)$/gm,
+            '<li style="margin-left:16px;margin-bottom:4px;">$1</li>',
+          )
+          .replace(/\n/g, "<br>");
+      }
+
+      // ─── Language state ──────────────────────────────────────────────
+      // currentLang already declared in main script block above
+      if (currentLang === "hi")
+        document.getElementById("lang-toggle").textContent = "🇬🇧 EN";
+
+      function langSuffix() {
+        return currentLang === "hi" ? " कृपया हिंदी में उत्तर दें।" : "";
+      }
+
+      function showToast(msg, isError = false) {
+        const t = document.createElement("div");
+        t.textContent = msg;
+        Object.assign(t.style, {
+          position: "fixed",
+          bottom: "80px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          background: isError ? "#ef4444" : "#16a34a",
+          color: "#fff",
+          padding: "10px 22px",
+          borderRadius: "99px",
+          fontWeight: "700",
+          fontSize: "0.85rem",
+          zIndex: "9999",
+          boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
+          opacity: "1",
+          transition: "opacity 0.4s",
+          fontFamily: "inherit",
+          whiteSpace: "nowrap",
+        });
+        document.body.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => t.remove(), 400);
+        }, 3500);
+      }
+
+      function toggleLang() {
+        currentLang = currentLang === "en" ? "hi" : "en";
+        localStorage.setItem("fs_lang", currentLang);
+        const btn = document.getElementById("lang-toggle");
+        btn.textContent = currentLang === "hi" ? "🇬🇧 EN" : "🇮🇳 HI";
+        const t = document.createElement("div");
+        t.textContent =
+          currentLang === "hi"
+            ? "🇮🇳 Hindi mode ON — AI will respond in Hindi"
+            : "🇬🇧 English mode ON";
+        Object.assign(t.style, {
+          position: "fixed",
+          bottom: "80px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          background: "#16a34a",
+          color: "#fff",
+          padding: "10px 22px",
+          borderRadius: "99px",
+          fontWeight: "700",
+          fontSize: "0.85rem",
+          zIndex: "9999",
+          boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
+          opacity: "1",
+          transition: "opacity 0.4s",
+          fontFamily: "inherit",
+          whiteSpace: "nowrap",
+        });
+        document.body.appendChild(t);
+        setTimeout(() => {
+          t.style.opacity = "0";
+          setTimeout(() => t.remove(), 400);
+        }, 2500);
+      }
+
+      // ─── WEATHER ────────────────────────────────────────────────────
+      async function fetchWeather(params) {
+        const loadEl = document.getElementById("weather-loading");
+        const outEl = document.getElementById("weather-output");
+        loadEl.classList.remove("hidden");
+        outEl.classList.add("hidden");
+        try {
+          const qs = new URLSearchParams(params).toString();
+          const r = await fetch(`/weather?${qs}`);
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || "Weather fetch failed");
+          const icons = {
+            "01": "☀️",
+            "02": "⛅",
+            "03": "🌤",
+            "04": "☁️",
+            "09": "🌧",
+            10: "🌦",
+            11: "⛈",
+            13: "❄️",
+            50: "🌫",
+          };
+          document.getElementById("w-icon").textContent =
+            icons[(d.icon || "01d").slice(0, 2)] || "🌤";
+          document.getElementById("w-temp").textContent =
+            `${Math.round(d.temp || 0)}°C`;
+          document.getElementById("w-desc").textContent = d.description || "";
+          document.getElementById("w-city").textContent =
+            `${d.city || ""}, ${d.country || ""}`;
+          document.getElementById("w-humid").textContent =
+            `${d.humidity || "--"}%`;
+          document.getElementById("w-wind").textContent =
+            `${d.wind_speed || "--"} m/s`;
+          document.getElementById("w-rain").textContent =
+            `${d.rain_1h || 0} mm`;
+          document.getElementById("w-vis").textContent =
+            `${((d.visibility || 0) / 1000).toFixed(1)} km`;
+          outEl.classList.remove("hidden");
+          // AI weather tip
+          const crop =
+            document.querySelector("#crop-select")?.value || "general crops";
+          const tipR = await authFetch("/advisory", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              question: `Weather today: ${d.description}, ${Math.round(d.temp)}°C, humidity ${d.humidity}%, wind ${d.wind_speed}m/s, rain ${d.rain_1h}mm. Give 2-3 specific farming tips for a farmer growing ${crop}.${langSuffix()}`,
+              crop,
+            }),
+          });
+          const tip = await tipR.json();
+          document.getElementById("w-ai-tip").innerHTML =
+            `<strong>🌾 AI Farm Tip:</strong><br>${(tip.advice || "").replace(/\n/g, "<br>")}`;
+        } catch (e) {
+          outEl.classList.remove("hidden");
+          document.getElementById("w-ai-tip").textContent = "⚠️ " + e.message;
+        } finally {
+          loadEl.classList.add("hidden");
+        }
+      }
+
+      document
+        .getElementById("weather-gps-btn")
+        .addEventListener("click", () => {
+          if (!navigator.geolocation)
+            return showToast(
+              "Geolocation not supported in this browser.",
+              true,
+            );
+          navigator.geolocation.getCurrentPosition(
+            (p) =>
+              fetchWeather({ lat: p.coords.latitude, lon: p.coords.longitude }),
+            () =>
+              showToast(
+                "Location access denied. Please type your city name instead.",
+                true,
+              ),
+          );
+        });
+      document
+        .getElementById("weather-city-btn")
+        .addEventListener("click", () => {
+          const city = document.getElementById("weather-city").value.trim();
+          if (city) fetchWeather({ city });
+        });
+      document
+        .getElementById("weather-city")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter")
+            document.getElementById("weather-city-btn").click();
+        });
+      // Auto-detect on load
+      window.addEventListener("load", () => {
+        navigator.geolocation?.getCurrentPosition(
+          (p) =>
+            fetchWeather({ lat: p.coords.latitude, lon: p.coords.longitude }),
+          () => {}, // silent fail — user can search manually
+        );
+      });
+
+      // ─── SOIL ANALYZER ──────────────────────────────────────────────
+      ["soil-n", "soil-p", "soil-k"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("input", () => {
+          const n = parseFloat(document.getElementById("soil-n").value) || 0;
+          const p = parseFloat(document.getElementById("soil-p").value) || 0;
+          const k = parseFloat(document.getElementById("soil-k").value) || 0;
+          document.getElementById("bar-n").style.width =
+            Math.min(100, n / 5) + "%";
+          document.getElementById("bar-p").style.width =
+            Math.min(100, p / 0.5) + "%";
+          document.getElementById("bar-k").style.width =
+            Math.min(100, k / 3) + "%";
+        });
+      });
+
+      document
+        .getElementById("analyze-soil-btn")
+        ?.addEventListener("click", async () => {
+          const n = document.getElementById("soil-n").value;
+          const p = document.getElementById("soil-p").value;
+          const k = document.getElementById("soil-k").value;
+          if (!n || !p || !k)
+            return showToast(
+              "Please enter Nitrogen, Phosphorus and Potassium values.",
+              true,
+            );
+          const loadEl = document.getElementById("soil-loading");
+          const outEl = document.getElementById("soil-output");
+          loadEl.classList.remove("hidden");
+          outEl.classList.add("hidden");
+          try {
+            const r = await authFetch("/soil/analyze", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                nitrogen: n,
+                phosphorus: p,
+                potassium: k,
+                ph: document.getElementById("soil-ph").value || null,
+                moisture:
+                  document.getElementById("soil-moisture").value || null,
+                crop: document.querySelector("#crop-select")?.value || null,
+                lang: currentLang,
+              }),
+            });
+            const d = await r.json();
+            outEl.innerHTML = marked(
+              d.analysis || d.error || "No response received.",
+            );
+            outEl.classList.remove("hidden");
+          } catch (e) {
+            showToast("Error: " + e.message, true);
+          } finally {
+            loadEl.classList.add("hidden");
+          }
+        });
+
+      // ─── YIELD PREDICTOR ────────────────────────────────────────────
+      document
+        .getElementById("predict-yield-btn")
+        ?.addEventListener("click", async () => {
+          const area = document.getElementById("yield-area").value;
+          if (!area)
+            return showToast("Please enter the farm area in acres.", true);
+          const loadEl = document.getElementById("yield-loading");
+          const outEl = document.getElementById("yield-output");
+          loadEl.classList.remove("hidden");
+          outEl.classList.add("hidden");
+          try {
+            const r = await authFetch("/yield/predict", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                crop: document.getElementById("yield-crop").value,
+                area,
+                season: document.getElementById("yield-season").value,
+                soilType: document.getElementById("yield-soil").value,
+                irrigationType:
+                  document.getElementById("yield-irrigation").value,
+                state: document.getElementById("yield-state").value || "India",
+                lang: currentLang,
+              }),
+            });
+            const d = await r.json();
+            outEl.innerHTML = marked(
+              d.prediction || d.error || "No prediction received.",
+            );
+            outEl.classList.remove("hidden");
+          } catch (e) {
+            showToast("Error: " + e.message, true);
+          } finally {
+            loadEl.classList.add("hidden");
+          }
+        });
+
+      // ─── DISEASE HISTORY ────────────────────────────────────────────
+      async function loadDiagnoses() {
+        const loadEl = document.getElementById("diagnoses-loading");
+        const listEl = document.getElementById("diagnoses-list");
+        const emptyEl = document.getElementById("diagnoses-empty");
+        try {
+          const r = await authFetch("/diagnoses");
+          if (!r.ok) {
+            if (loadEl) loadEl.style.display = "none";
+            return;
+          }
+          const d = await r.json();
+          if (loadEl) loadEl.style.display = "none";
+          const items = d.diagnoses || [];
+          if (!items.length) {
+            if (emptyEl) emptyEl.classList.remove("hidden");
+            return;
+          }
+          if (emptyEl) emptyEl.classList.add("hidden");
+          listEl.innerHTML = items
+            .map(
+              (dx) => `
+            <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #bbf7d0;border-radius:14px;">
+                ${
+                  dx.imageThumb
+                    ? `<img src="${dx.imageThumb}" style="width:60px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0;">`
+                    : `<div style="width:60px;height:60px;border-radius:10px;background:#d1fae5;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">🌿</div>`
+                }
+                <div style="flex:1;min-width:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                        <span style="font-weight:700;color:#15803d;">${dx.crop}</span>
+                        <span style="font-size:0.72rem;color:#9ca3af;">${new Date(dx.createdAt).toLocaleDateString("en-IN")}</span>
+                    </div>
+                    <div style="font-size:0.82rem;color:#374151;margin-top:4px;line-height:1.5;">${(dx.diagnosis || "").slice(0, 220)}${(dx.diagnosis || "").length > 220 ? "…" : ""}</div>
+                    ${
+                      dx.severity
+                        ? `<span style="display:inline-block;margin-top:6px;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:99px;
+                        background:${dx.severity === "Severe" ? "#fef2f2" : dx.severity === "Moderate" ? "#fffbeb" : "#f0fdf4"};
+                        color:${dx.severity === "Severe" ? "#dc2626" : dx.severity === "Moderate" ? "#d97706" : "#15803d"};">${dx.severity}</span>`
+                        : ""
+                    }
+                </div>
+                <button onclick="deleteDiagnosis('${dx.id}')" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:1.2rem;padding:4px;flex-shrink:0;" title="Delete">&times;</button>
+            </div>`,
+            )
+            .join("");
+        } catch (e) {
+          if (loadEl) loadEl.style.display = "none";
+        }
+      }
+
+      async function deleteDiagnosis(id) {
+        try {
+          await authFetch(`/diagnoses/${id}`, { method: "DELETE" });
+          loadDiagnoses();
+        } catch (e) {}
+      }
+
+      // Auto-save diagnosis after image analysis completes
+      (function () {
+        const imgOutEl = document.getElementById("image-output");
+        if (!imgOutEl) return;
+        const obs = new MutationObserver(async () => {
+          if (
+            !imgOutEl.classList.contains("hidden") &&
+            imgOutEl.innerText.trim()
+          ) {
+            const text = imgOutEl.innerText;
+            const severityM = text.match(
+              /Severity[:\s]*(Mild|Moderate|Severe)/i,
+            );
+            const cropM = text.match(/Crop[:\s]*([A-Za-z ]+)/i);
+            const img = document.getElementById("image-preview");
+            let thumb = null;
+            if (img && img.src && img.src.startsWith("data:")) {
+              const c = document.createElement("canvas");
+              c.width = 80;
+              c.height = 80;
+              c.getContext("2d").drawImage(img, 0, 0, 80, 80);
+              thumb = c.toDataURL("image/jpeg", 0.6);
+            }
+            try {
+              await authFetch("/diagnoses", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  diagnosis: text.slice(0, 1000),
+                  severity: severityM?.[1] || "Unknown",
+                  crop: cropM?.[1]?.trim() || "Unknown",
+                  imageThumb: thumb,
+                }),
+              });
+              loadDiagnoses();
+            } catch (e) {}
+          }
+        });
+        obs.observe(imgOutEl, { attributes: true, attributeFilter: ["class"] });
+      })();
+
+      // ─── VOICE INPUT ────────────────────────────────────────────────
+      function startVoice() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR)
+          return showToast("Voice input needs Chrome or Edge browser.", true);
+        const rec = new SR();
+        rec.lang = currentLang === "hi" ? "hi-IN" : "en-IN";
+        rec.continuous = false;
+        rec.interimResults = false;
+        const btn = document.getElementById("mic-btn");
+        btn.style.background = "linear-gradient(135deg,#dc2626,#f87171)";
+        btn.style.boxShadow = "0 0 0 4px rgba(220,38,38,0.3)";
+        rec.onresult = (e) => {
+          document.getElementById("advisory-input").value =
+            e.results[0][0].transcript;
+        };
+        rec.onend = rec.onerror = () => {
+          btn.style.background = "linear-gradient(135deg,#16a34a,#4ade80)";
+          btn.style.boxShadow = "0 2px 8px rgba(22,163,74,0.3)";
+        };
+        rec.start();
+      }
+
+      // ─── PRINT / DOWNLOAD REPORT ────────────────────────────────────
+      function printReport() {
+        const crop = document.querySelector("#crop-select")?.value || "N/A";
+        const advisory =
+          document.getElementById("advisory-output")?.innerText || "";
+        const soil = document.getElementById("soil-output")?.innerText || "";
+        const yieldOut =
+          document.getElementById("yield-output")?.innerText || "";
+        const market =
+          document.getElementById("market-output")?.innerText || "";
+        const wCity = document.getElementById("w-city")?.textContent || "";
+        const wTemp = document.getElementById("w-temp")?.textContent || "";
+        const w = window.open("", "_blank");
+        if (!w) {
+          showToast("Please allow pop-ups to download the report.", true);
+          return;
+        }
+        w.document
+          .write(`<!DOCTYPE html><html><head><title>FarmSense Report</title>
+    <style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;color:#1c2b22;line-height:1.7;}
+    h1{color:#15803d;border-bottom:3px solid #16a34a;padding-bottom:8px;margin-bottom:16px;}
+    h2{color:#166534;margin-top:28px;margin-bottom:8px;}
+    p,li{white-space:pre-wrap;font-size:0.95rem;}
+    .badge{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:2px 10px;font-size:0.82rem;margin-right:6px;}
+    .footer{margin-top:48px;font-size:0.75rem;color:#9ca3af;text-align:center;border-top:1px solid #e5e7eb;padding-top:16px;}
+    @media print{.footer{position:fixed;bottom:0;width:100%}}</style></head>
+    <body>
+    <h1>🌿 FarmSense AI Farm Report</h1>
+    <p><strong>Date:</strong> <span class="badge">${new Date().toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</span></p>
+    <p><strong>Crop:</strong> <span class="badge">${crop}</span> <strong>Location:</strong> <span class="badge">${wCity || "N/A"}</span> <strong>Temperature:</strong> <span class="badge">${wTemp || "N/A"}</span></p>
+    ${advisory ? `<h2>✨ AI Advisory</h2><p>${advisory}</p>` : ""}
+    ${soil ? `<h2>🧪 Soil Analysis</h2><p>${soil}</p>` : ""}
+    ${yieldOut ? `<h2>📈 Yield Prediction</h2><p>${yieldOut}</p>` : ""}
+    ${market ? `<h2>💹 Market Insights</h2><p>${market}</p>` : ""}
+    <div class="footer">Generated by FarmSense AI Precision Agriculture System</div>
+    </body></html>`);
+        w.document.close();
+        w.print();
+      }
+
+      // ─── PWA ────────────────────────────────────────────────────────
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      // ─── FLOATING DOWNLOAD REPORT & WHATSAPP BUTTON ─────────────────
+      const btnContainer = document.createElement("div");
+      Object.assign(btnContainer.style, {
+        position: "fixed",
+        bottom: "24px",
+        right: "24px",
+        display: "flex",
+        gap: "12px",
+        zIndex: "999",
+      });
+
+      const reportBtn = document.createElement("button");
+      reportBtn.onclick = printReport;
+      reportBtn.innerHTML = "📄 Report";
+      Object.assign(reportBtn.style, {
+        background: "linear-gradient(135deg,#16a34a,#15803d)",
+        color: "#fff",
+        border: "none",
+        borderRadius: "99px",
+        padding: "11px 20px",
+        fontWeight: "700",
+        fontSize: "0.82rem",
+        cursor: "pointer",
+        boxShadow: "0 4px 20px rgba(22,163,74,0.5)",
+        fontFamily: "inherit",
+        transition: "all 0.2s",
+      });
+      reportBtn.onmouseover = () =>
+        (reportBtn.style.transform = "translateY(-2px)");
+      reportBtn.onmouseout = () => (reportBtn.style.transform = "");
+
+      const waBtn = document.createElement("button");
+      waBtn.innerHTML = "💬 Share";
+      Object.assign(waBtn.style, {
+        background: "linear-gradient(135deg,#25D366,#128C7E)",
+        color: "#fff",
+        border: "none",
+        borderRadius: "99px",
+        padding: "11px 20px",
+        fontWeight: "700",
+        fontSize: "0.82rem",
+        cursor: "pointer",
+        boxShadow: "0 4px 20px rgba(37,211,102,0.5)",
+        fontFamily: "inherit",
+        transition: "all 0.2s",
+      });
+      waBtn.onmouseover = () => (waBtn.style.transform = "translateY(-2px)");
+      waBtn.onmouseout = () => (waBtn.style.transform = "");
+      waBtn.onclick = () => {
+        const crop = document.querySelector("#crop-select")?.value || "";
+        const temp = document.getElementById("w-temp")?.textContent || "";
+        const text = `🌿 *FarmSense Update for ${crop}*\n\n🌡️ Temp: ${temp}\n\nCheck your full dashboard on FarmSense!`;
+        window.open(
+          `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
+          "_blank",
+        );
+      };
+
+      btnContainer.appendChild(waBtn);
+      btnContainer.appendChild(reportBtn);
+      document.body.appendChild(btnContainer);
+
+      // ─── INIT ────────────────────────────────────────────────────────
+      setTimeout(loadDiagnoses, 1200);
+    </script>
+
+    <!-- ═══════ VISUAL ENHANCEMENT SCRIPTS ═══════ -->
+    <script>
+      // ── 1. Scroll Progress Bar ──────────────────────────────────
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = progress + '%';
+      }, { passive: true });
+
+      // ── 2. Toast Notification System ────────────────────────────
+      function showToast(message, isError = false, type = null) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const cls = type || (isError ? 'error' : 'success');
+        const icon = cls === 'success' ? '✅' : cls === 'error' ? '❌' : 'ℹ️';
+        toast.className = `toast ${cls}`;
+        toast.innerHTML = `<span style="font-size:1.2rem">${icon}</span> ${message}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('toast-exit');
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+
+      // ── 3. Animated Hero Counters ───────────────────────────────
+      function animateCounter(el, target, suffix = '') {
+        let current = 0;
+        const increment = target / 40;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current) + suffix;
+        }, 30);
+      }
+
+      // Find hero stat elements and animate them on scroll
+      const heroSection = document.querySelector('section');
+      if (heroSection) {
+        const counterObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // Find the three stat divs and animate
+              const statDivs = heroSection.querySelectorAll('div[style*="font-size: 2rem"]');
+              statDivs.forEach(div => {
+                const text = div.textContent.trim();
+                if (text.includes('35')) animateCounter(div, 35, '%+');
+                else if (text.includes('20')) animateCounter(div, 20, '%');
+                else if (text.includes('10')) animateCounter(div, 10, 'K+');
+              });
+              counterObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        counterObs.observe(heroSection);
+      }
+
+      // ── 4. Floating Particles in Hero ───────────────────────────
+      (function addParticles() {
+        const hero = document.querySelector('section');
+        if (!hero) return;
+        hero.style.position = 'relative';
+        for (let i = 0; i < 15; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.bottom = '-10px';
+          p.style.animationDuration = (4 + Math.random() * 6) + 's';
+          p.style.animationDelay = (Math.random() * 5) + 's';
+          p.style.width = (2 + Math.random() * 4) + 'px';
+          p.style.height = p.style.width;
+          hero.appendChild(p);
+        }
+      })();
+
+      // ── 5. Hook toasts into existing actions ────────────────────
+      // Patch advisory
+      const origAdvisoryBtn = document.getElementById('generate-advisory');
+      if (origAdvisoryBtn) {
+        const origClick = origAdvisoryBtn.onclick;
+        origAdvisoryBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const out = document.getElementById('advisory-output');
+            if (out && out.textContent.trim() && !out.textContent.includes('⚠️')) {
+              showToast('Advisory generated successfully!');
+            }
+          }, 2000);
+        });
+      }
+
+      // Patch soil analysis
+      const origSoilBtn = document.getElementById('analyze-soil-btn');
+      if (origSoilBtn) {
+        origSoilBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const out = document.getElementById('soil-output');
+            if (out && !out.classList.contains('hidden') && !out.textContent.includes('⚠️')) {
+              showToast('Soil analysis complete!');
+            }
+          }, 2000);
+        });
+      }
+
+      // Patch yield predictor
+      const origYieldBtn = document.getElementById('predict-yield-btn');
+      if (origYieldBtn) {
+        origYieldBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const out = document.getElementById('yield-output');
+            if (out && !out.classList.contains('hidden') && !out.textContent.includes('⚠️')) {
+              showToast('Yield prediction ready!');
+            }
+          }, 2000);
+        });
+      }
+
+      // Patch weather
+      const origWeatherBtn = document.getElementById('weather-city-btn');
+      if (origWeatherBtn) {
+        origWeatherBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const out = document.getElementById('weather-output');
+            if (out && !out.classList.contains('hidden')) {
+              showToast('Weather data loaded!');
+            }
+          }, 2000);
+        });
+      }
+
+      // Patch image analysis
+      const origImageBtn = document.getElementById('analyze-image-btn');
+      if (origImageBtn) {
+        origImageBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            const out = document.getElementById('image-output');
+            if (out && !out.classList.contains('hidden') && !out.textContent.includes('⚠️')) {
+              showToast('Image analysis complete!');
+            }
+          }, 2000);
+        });
+      }
+
+      // Welcome toast on load
+      setTimeout(() => showToast('Welcome to FarmSense! 🌿', false, 'info'), 1500);
+    </script>
+  </body>
+</html>
